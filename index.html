@@ -179,6 +179,7 @@ img,table{max-width:100%}
 body{background:#fff;color:#111;font-size:11pt}
 main{max-width:none;padding:0}
 .head,.totals,#form,.no-print,#summary,#giver-summary,section[aria-label="Records amounts list"],#records-section,section[aria-label="Tools"],.toast,main>p.dim{display:none!important}
+#more-panel[hidden]{display:block!important}
 #report{display:block!important;border:0;box-shadow:none;padding:0;margin:0;background:#fff}
 #report-wrap{display:block!important}
 #report .toggle-row{display:none!important}
@@ -231,6 +232,10 @@ main{max-width:none;padding:0}
 }
 .toggle-btn.active-mode{background:var(--accent);color:#fff;border-color:var(--accent)}
 
+/* One More button keeps the main screen simple */
+#more-toggle{display:block;width:100%;margin-top:14px;background:var(--surface);border:2px dashed var(--border);color:var(--text);border-radius:var(--radius);padding:14px 16px;font-weight:750;font-size:15px;text-align:center}
+#more-panel{margin-top:0}
+
 /* Mobile display check fixes — 360/390px */
 @media(max-width:640px){
  .report-cards{grid-template-columns:1fr}
@@ -254,7 +259,7 @@ main{max-width:none;padding:0}
 <main>
   <div class="head">
     <h1>⛪ Rephidim</h1>
-    <p>Church offerings record · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2026-12-28-mobile-display-check</p>
+    <p>Church offerings record · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2026-12-28-simple-more</p>
   </div>
   <h1 class="print-title">Rephidim — Church Offerings Record</h1>
   <section class="totals" aria-label="Totals">
@@ -314,6 +319,8 @@ main{max-width:none;padding:0}
       </div>
     </div>
   </form>
+  <button type="button" class="no-print" id="more-toggle" aria-expanded="false" aria-controls="more-panel">More — search, summary, reports, backup ▾</button>
+  <div id="more-panel" hidden>
   <section class="card no-print" aria-label="Search and filter">
     <h2>Search &amp; filter</h2>
     <label for="search">Search name, type, payment, notes</label>
@@ -327,7 +334,6 @@ main{max-width:none;padding:0}
   <section class="card" id="summary" aria-label="Month summary"><h2 id="summary-title">Month summary</h2><div id="summary-body"></div></section>
   <section class="card" id="giver-summary" aria-label="Giver summary"><div class="toggle-row"><h2 style="margin:0">Giver summary</h2><button type="button" class="toggle-btn no-print" id="giver-summary-toggle" aria-expanded="false" aria-controls="giver-summary-wrap">Show giver summary</button></div><div id="giver-summary-wrap" hidden><div id="giver-summary-body"></div><p class="dim no-print" style="margin:10px 0 0;font-size:14px">Tap a giver name to see their records and total.</p></div></section>
   <section class="card report" id="report" aria-label="Offerings report"><div class="toggle-row"><h2 style="margin:0;border:0;padding:0" id="report-title">Summary report</h2><button type="button" class="toggle-btn no-print" id="report-toggle" aria-expanded="false" aria-controls="report-wrap">Show report</button></div><div class="row no-print" role="group" aria-label="Report type" style="margin-top:12px"><button type="button" class="toggle-btn active-mode" id="report-mode-summary" aria-pressed="true">Summary report</button><button type="button" class="toggle-btn" id="report-mode-detailed" aria-pressed="false">Detailed report</button><button type="button" class="toggle-btn" id="report-mode-amounts" aria-pressed="false">Record amount list</button><button type="button" class="toggle-btn" id="report-mode-complete" aria-pressed="false">Complete total</button></div><p class="dim no-print" style="margin:8px 0 0;font-size:14px">Each report is separate. Summary, detailed and amount list show the selected month only. Complete total is separate.</p><div id="report-wrap" hidden><div id="report-body"></div></div></section>
-  <section class="card" id="records-section" aria-label="Records amounts list"><div class="toggle-row"><h2 style="margin:0">Records — amounts list</h2><button type="button" class="toggle-btn no-print" id="records-toggle" aria-expanded="false" aria-controls="records-wrap">Show record amount list</button></div><div id="records-wrap" hidden><div id="records"></div></div></section>
   <section class="card no-print" aria-label="Tools">
     <h2>Tools</h2>
     <label for="currency">Currency</label>
@@ -351,7 +357,9 @@ main{max-width:none;padding:0}
     </div>
     <p class="dim" style="margin:12px 0 0">Records stay on this phone/device. Backup lets you choose where to save: folder picker on computer, share sheet on phone (Drive, Files, WhatsApp). It never downloads silently. Take Backup regularly and keep the file safe.</p>
   </section>
-<p class="dim" style="text-align:center;font-weight:700">Rephidim Offerings · Build 2026-12-28-mobile-display-check</p>
+  </div>
+  <section class="card" id="records-section" aria-label="Records amounts list"><h2 style="margin:0 0 4px">Offerings</h2><div id="records-wrap"><div id="records"></div></div></section>
+<p class="dim" style="text-align:center;font-weight:700">Rephidim Offerings · Build 2026-12-28-simple-more</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
@@ -450,8 +458,8 @@ $('giver-suggestions').addEventListener('mousemove',function(e){var b=e.target.c
 $('giver-suggestions').addEventListener('click',function(e){var b=e.target.closest('[data-suggest]');if(!b)return;chooseSuggestion(b.getAttribute('data-suggest'))});
 document.addEventListener('click',function(e){if(!e.target.closest('.suggest-wrap'))hideSuggestions()});
 $('manage-names-toggle').addEventListener('click',function(){var panel=$('manage-names-panel');var open=panel.hidden;panel.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Hide names':'Manage names';if(open)renderGiverChips()});
-function setRecordsOpen(open){var wrap=$('records-wrap');if(!wrap)return;wrap.hidden=!open;var b=$('records-toggle');if(b){b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Hide record amount list':'Show record amount list'}if(open)renderRecords()}
-$('records-toggle').addEventListener('click',function(){setRecordsOpen($('records-wrap').hidden)});
+function setRecordsOpen(){renderRecords()}
+$('more-toggle').addEventListener('click',function(){var p=$('more-panel');var open=p.hidden;p.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Hide more ▴':'More — search, summary, reports, backup ▾'});
 $('giver-summary-toggle').addEventListener('click',function(){var wrap=$('giver-summary-wrap');var open=wrap.hidden;wrap.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Hide giver summary':'Show giver summary';if(open)renderGiverSummary()});
 $('giver-summary-body').addEventListener('click',function(e){var b=e.target.closest('[data-giver-search]');if(!b)return;$('search').value=b.getAttribute('data-giver-search');renderSummary();renderGiverSummary();renderRecords();toast(b.getAttribute('data-giver-search')+': '+$('filter-count').textContent);setRecordsOpen(true);var rec=document.querySelector('[aria-label="Records amounts list"]');if(rec&&rec.scrollIntoView)rec.scrollIntoView({behavior:'smooth'})});
 $('report-mode-summary').addEventListener('click',function(){setReportMode('summary')});
