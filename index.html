@@ -120,6 +120,60 @@ table td{padding:9px 6px}
 .signatures{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
 .signatures .sig{border-top:1.5px solid var(--dim);padding-top:8px;font-weight:700;color:var(--dim)}
 @media(max-width:640px){main{padding:12px 10px 48px}.card{padding:16px 14px}.report-cards{grid-template-columns:1fr}.signatures{grid-template-columns:1fr;gap:36px}.head h1{font-size:26px}}
+
+/* Mobile compact — phone first, no huge view, no page overflow */
+html,body{max-width:100%;overflow-x:hidden}
+img,table{max-width:100%}
+@media(max-width:640px){
+ body{font-size:15px;line-height:1.4}
+ main{max-width:100%;padding:10px 10px 36px}
+ .head{padding:14px 14px 12px;border-radius:16px}
+ .head h1{font-size:22px}
+ .head p{font-size:13px;margin-top:2px}
+ .card{padding:12px;margin-top:10px;border-radius:14px}
+ .card h2{font-size:16px;margin-bottom:8px;padding-bottom:7px}
+ .grid{grid-template-columns:1fr;gap:0}
+ label{margin:9px 0 3px;font-size:12px}
+ input,select,textarea{font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px}
+ textarea{min-height:52px}
+ button{font-size:15px;min-height:44px;padding:8px 12px;border-radius:10px}
+ .primary{font-size:16px;margin-top:12px;padding:10px 12px}
+ .row{gap:6px}
+ .totals{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+ .total{padding:9px 7px;border-radius:12px;text-align:center}
+ .total .lab{font-size:10.5px;letter-spacing:.02em}
+ .total .amt{font-size:16px;word-break:break-word}
+ .total .cnt{font-size:11px}
+ .record{padding:10px 11px;margin-top:8px;border-radius:12px}
+ .record .name{font-size:15px}
+ .record .amt{font-size:16px}
+ .chip{font-size:11.5px;padding:1px 8px;margin:3px 3px 0 0}
+ .meta{font-size:13px}
+ .empty{padding:16px 10px}
+ .suggestion{min-height:48px;padding:10px 12px;font-size:15px}
+ .toggle-btn{padding:7px 12px;font-size:14px}
+ .report-head{padding:2px 0 10px;margin-bottom:10px}
+ .report-head .rname{font-size:21px}
+ .report-head .rtitle{font-size:11px}
+ .report-meta{font-size:13px;margin:8px 0 2px}
+ .report h3{margin:16px 0 4px;font-size:15px}
+ .report-cards{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+ .report-card{padding:9px 5px;border-radius:11px}
+ .report-card .lab{font-size:10.5px}
+ .report-card .amt{font-size:15px;word-break:break-word}
+ .report-card .cnt{font-size:11px}
+ .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px;padding:0 2px}
+ .report table{min-width:520px}
+ .report th,.report td{padding:7px 6px;font-size:13px}
+ table th,table td{padding:7px 5px}
+ .signatures{grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+ .toast{left:10px;right:10px;bottom:10px;padding:11px 13px;font-size:14px}
+}
+@media(max-width:380px){
+ .totals,.report-cards{grid-template-columns:repeat(3,1fr)}
+ .total .amt,.report-card .amt{font-size:14px}
+ .head h1{font-size:20px}
+}
 @media print{
 @page{size:A4;margin:16mm 14mm 18mm;@bottom-left{content:"Rephidim — Church Offerings Record";font-size:9pt;color:#555}@bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:9pt;color:#555}}
 body{background:#fff;color:#111;font-size:11pt}
@@ -149,7 +203,7 @@ main{max-width:none;padding:0}
 <main>
   <div class="head">
     <h1>⛪ Rephidim</h1>
-    <p>Church offerings record · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2026-12-28-report-print</p>
+    <p>Church offerings record · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2026-12-28-mobile-compact</p>
   </div>
   <h1 class="print-title">Rephidim — Church Offerings Record</h1>
   <section class="totals" aria-label="Totals">
@@ -224,7 +278,7 @@ main{max-width:none;padding:0}
     </div>
     <p class="dim" style="margin:12px 0 0">Records stay on this phone/device. Backup lets you choose where to save: folder picker on computer, share sheet on phone (Drive, Files, WhatsApp). It never downloads silently. Take Backup regularly and keep the file safe.</p>
   </section>
-<p class="dim" style="text-align:center;font-weight:700">Rephidim Offerings · Build 2026-12-28-report-print</p>
+<p class="dim" style="text-align:center;font-weight:700">Rephidim Offerings · Build 2026-12-28-mobile-compact</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
