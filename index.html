@@ -34,7 +34,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ghost{background:var(--surface2);color:var(--text);border:1.5px solid var(--border)}
 .danger{background:transparent;color:var(--danger);border:1.5px solid var(--border)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.totals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
 @media(max-width:560px){.totals{grid-template-columns:1fr}}
 .total{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
 .total .lab{color:var(--dim);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
@@ -139,7 +139,7 @@ img,table{max-width:100%}
  button{font-size:15px;min-height:44px;padding:8px 12px;border-radius:10px}
  .primary{font-size:16px;margin-top:12px;padding:10px 12px}
  .row{gap:6px}
- .totals{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+ .totals{grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
  .total{padding:9px 7px;border-radius:12px;text-align:center}
  .total .lab{font-size:10.5px;letter-spacing:.02em}
  .total .amt{font-size:16px;word-break:break-word}
@@ -170,7 +170,7 @@ img,table{max-width:100%}
  .toast{left:10px;right:10px;bottom:10px;padding:11px 13px;font-size:14px}
 }
 @media(max-width:380px){
- .totals,.report-cards{grid-template-columns:repeat(3,1fr)}
+ .totals{grid-template-columns:repeat(2,1fr)}.report-cards{grid-template-columns:1fr}
  .total .amt,.report-card .amt{font-size:14px}
  .head h1{font-size:20px}
 }
@@ -213,6 +213,10 @@ main{max-width:none;padding:0}
 .choice-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:850}
 @media(prefers-color-scheme:dark){.choice-chip[aria-pressed="true"]{color:#180d24}}
 .quick-amounts button:active,.choice-chip:active{transform:scale(.97)}
+.quick-amounts{grid-template-columns:repeat(4,1fr)}
+.quick-amounts button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2a1a33;font-weight:900;box-shadow:0 2px 8px rgba(201,151,28,.35)}
+.record .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:7px}
+.record .amt{font-variant-numeric:tabular-nums;white-space:nowrap}
 .entry-label{margin:13px 0 4px}
 .save-bar{position:sticky;bottom:10px;z-index:40;margin-top:14px;background:var(--surface);padding:6px 0 2px}
 .save-bar .primary{margin-top:0;min-height:58px;font-size:19px;border-radius:16px}
@@ -225,19 +229,19 @@ main{max-width:none;padding:0}
  .entry-label{margin-top:11px}
  .toast{bottom:86px}
 }
+.toggle-btn.active-mode{background:var(--accent);color:#fff;border-color:var(--accent)}
 </style>
 </head>
 <body>
 <main>
   <div class="head">
     <h1>⛪ Rephidim</h1>
-    <p>Church offerings record · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2026-12-28-easy-entry</p>
+    <p>Church offerings record · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2026-12-28-denominations</p>
   </div>
   <h1 class="print-title">Rephidim — Church Offerings Record</h1>
   <section class="totals" aria-label="Totals">
     <div class="total"><div class="lab">Today</div><div class="amt" id="total-today">—</div><div class="cnt" id="count-today"></div></div>
     <div class="total"><div class="lab">This month</div><div class="amt" id="total-month">—</div><div class="cnt" id="count-month"></div></div>
-    <div class="total"><div class="lab">All time</div><div class="amt" id="total-all">—</div><div class="cnt" id="count-all"></div></div>
   </section>
   <form class="card no-print" id="form">
     <h2 id="form-title">Add offering</h2>
@@ -248,8 +252,8 @@ main{max-width:none;padding:0}
     <p class="dim giver-hint" id="giver-hint">Type 3 letters to search names</p>
     <label class="entry-label" for="amount">Amount</label>
     <div class="amount-wrap"><span class="cur" id="amount-currency">BD</span><input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0.000" required></div>
-    <div class="quick-amounts" aria-label="Quick amounts">
-      <button type="button" data-quick-amount="1">BD 1</button><button type="button" data-quick-amount="5">BD 5</button><button type="button" data-quick-amount="10">BD 10</button><button type="button" data-quick-amount="20">BD 20</button>
+    <div class="quick-amounts" aria-label="Denomination amounts list">
+      <button type="button" data-quick-amount="1" aria-pressed="false">BD 1</button><button type="button" data-quick-amount="5" aria-pressed="false">BD 5</button><button type="button" data-quick-amount="10" aria-pressed="false">BD 10</button><button type="button" data-quick-amount="20" aria-pressed="false">BD 20</button><button type="button" data-quick-amount="25" aria-pressed="false">BD 25</button><button type="button" data-quick-amount="50" aria-pressed="false">BD 50</button><button type="button" data-quick-amount="100" aria-pressed="false">BD 100</button>
     </div>
     <label class="entry-label" id="type-label">Type</label>
     <div class="choice-chips" role="group" aria-labelledby="type-label">
@@ -304,8 +308,8 @@ main{max-width:none;padding:0}
   </section>
   <section class="card" id="summary" aria-label="Month summary"><h2 id="summary-title">Month summary</h2><div id="summary-body"></div></section>
   <section class="card" id="giver-summary" aria-label="Giver summary"><div class="toggle-row"><h2 style="margin:0">Giver summary</h2><button type="button" class="toggle-btn no-print" id="giver-summary-toggle" aria-expanded="false" aria-controls="giver-summary-wrap">Show giver summary</button></div><div id="giver-summary-wrap" hidden><div id="giver-summary-body"></div><p class="dim no-print" style="margin:10px 0 0;font-size:14px">Tap a giver name to see their records and total.</p></div></section>
-  <section class="card report" id="report" aria-label="Monthly report"><div class="toggle-row"><h2 style="margin:0;border:0;padding:0">Monthly report</h2><button type="button" class="toggle-btn no-print" id="report-toggle" aria-expanded="false" aria-controls="report-wrap">Show report</button></div><div id="report-wrap" hidden><div id="report-body"></div></div></section>
-  <section class="card" aria-label="Records"><h2>Records</h2><div id="records"></div></section>
+  <section class="card report" id="report" aria-label="Offerings report"><div class="toggle-row"><h2 style="margin:0;border:0;padding:0" id="report-title">Monthly report</h2><button type="button" class="toggle-btn no-print" id="report-toggle" aria-expanded="false" aria-controls="report-wrap">Show report</button></div><div class="row no-print" role="group" aria-label="Report type" style="margin-top:12px"><button type="button" class="toggle-btn active-mode" id="report-mode-monthly" aria-pressed="true">Monthly report</button><button type="button" class="toggle-btn" id="report-mode-complete" aria-pressed="false">Complete total</button></div><p class="dim no-print" style="margin:8px 0 0;font-size:14px">Monthly report shows the selected month only. Complete total is separate.</p><div id="report-wrap" hidden><div id="report-body"></div></div></section>
+  <section class="card" aria-label="Records amounts list"><h2>Records — amounts list</h2><div id="records"></div></section>
   <section class="card no-print" aria-label="Tools">
     <h2>Tools</h2>
     <label for="currency">Currency</label>
@@ -329,7 +333,7 @@ main{max-width:none;padding:0}
     </div>
     <p class="dim" style="margin:12px 0 0">Records stay on this phone/device. Backup lets you choose where to save: folder picker on computer, share sheet on phone (Drive, Files, WhatsApp). It never downloads silently. Take Backup regularly and keep the file safe.</p>
   </section>
-<p class="dim" style="text-align:center;font-weight:700">Rephidim Offerings · Build 2026-12-28-easy-entry</p>
+<p class="dim" style="text-align:center;font-weight:700">Rephidim Offerings · Build 2026-12-28-denominations</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
@@ -352,8 +356,8 @@ function sorted(){return state.records.slice().sort(function(a,b){return b.date<
 function sum(list){return list.reduce(function(a,r){return a+(Number(r.amount)||0)},0)}
 function filtered(){var q=$('search').value.trim().toLowerCase(),m=$('filter-month').value,ty=$('filter-type').value;return sorted().filter(function(r){if(m&&r.date.slice(0,7)!==m)return false;if(ty&&r.type!==ty)return false;if(q){var hay=((r.giver||'Anonymous')+' '+r.type+' '+' '+(r.notes||'')+' '+r.payment).toLowerCase();if(hay.indexOf(q)<0)return false}return true})}
 function groupTotals(list,field,order){var map={};list.forEach(function(r){map[r[field]]=(map[r[field]]||0)+(Number(r.amount)||0)});return order.filter(function(k){return map[k]}).map(function(k){return{name:k,total:map[k]}})}
-function renderTotals(){var t=todayISO(),m=t.slice(0,7);var today=state.records.filter(function(r){return r.date===t});var month=state.records.filter(function(r){return r.date.slice(0,7)===m});$('total-today').textContent=fmt(sum(today));$('count-today').textContent=today.length+' record'+(today.length===1?'':'s');$('total-month').textContent=fmt(sum(month));$('count-month').textContent=month.length+' record'+(month.length===1?'':'s');$('total-all').textContent=fmt(sum(state.records));$('count-all').textContent=state.records.length+' record'+(state.records.length===1?'':'s')}
-function renderSummary(){var m=$('filter-month').value||todayISO().slice(0,7);var list=state.records.filter(function(r){return r.date.slice(0,7)===m});$('summary-title').textContent='Month summary — '+m;if(!list.length){$('summary-body').innerHTML='<div class="empty">No offerings in '+esc(m)+' yet.</div>';return}function table(title,rows){if(!rows.length)return'';return '<h3 style="margin:14px 0 0">'+title+'</h3><table><tr><th>'+title.replace('By ','')+'</th><th>Amount</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+esc(fmt(r.total))+'</td></tr>'}).join('')+'</table>'}$('summary-body').innerHTML='<p style="margin:0"><strong>Total: '+esc(fmt(sum(list)))+'</strong> · '+list.length+' records</p>'+table('By type',groupTotals(list,'type',TYPES))+table('By payment',groupTotals(list,'payment',PAYMENTS))}
+function renderTotals(){var t=todayISO(),m=t.slice(0,7);var today=state.records.filter(function(r){return r.date===t});var month=state.records.filter(function(r){return r.date.slice(0,7)===m});$('total-today').textContent=fmt(sum(today));$('count-today').textContent=today.length+' record'+(today.length===1?'':'s');$('total-month').textContent=fmt(sum(month));$('count-month').textContent=month.length+' record'+(month.length===1?'':'s')}
+function renderSummary(){var m=$('filter-month').value||todayISO().slice(0,7);var list=state.records.filter(function(r){return r.date.slice(0,7)===m});$('summary-title').textContent='Month summary — '+m;if(!list.length){$('summary-body').innerHTML='<div class="empty">No offerings in '+esc(m)+' yet.</div>';return}function table(title,rows){if(!rows.length)return'';return '<h3 style="margin:14px 0 0">'+title+'</h3><table><tr><th>'+title.replace('By ','')+'</th><th>Amount</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+esc(fmt(r.total))+'</td></tr>'}).join('')+'</table>'}$('summary-body').innerHTML='<p style="margin:0"><strong>Total: '+esc(fmt(sum(list)))+'</strong> · '+list.length+' records</p>'+table('By type',groupTotals(list,'type',TYPES))+table('By payment',groupTotals(list,'payment',PAYMENTS))+denominationTable('Amounts by denomination',list,sum(list))}
 function renderRecords(){var list=filtered();$('filter-count').textContent=list.length+' shown · '+fmt(sum(list));if(!state.records.length){$('records').innerHTML='<div class="empty">No offerings yet.<br>Add the first offering above. 🙏</div>';return}if(!list.length){$('records').innerHTML='<div class="empty">No records match search/filter.<br>Tap Clear filter to see all.</div>';return}$('records').innerHTML=list.map(function(r){var del=confirmDeleteId===r.id?'<button type="button" class="danger" data-del-confirm="'+esc(r.id)+'">Yes, delete</button><button type="button" class="ghost" data-del-cancel="1">Keep</button>':'<button type="button" class="ghost" data-edit="'+esc(r.id)+'">✏ Edit</button><button type="button" class="danger" data-del="'+esc(r.id)+'">🗑 Delete</button>';return '<article class="record"><div class="top"><span class="name">'+esc(r.giver||'Anonymous')+'</span><span class="amt">'+esc(fmt(r.amount))+'</span></div><span class="chip">'+esc(r.type)+'</span><span class="chip">'+esc(r.payment)+'</span>'+'<div class="meta">'+esc(r.date)+'</div>'+(r.notes?'<div class="notes">'+esc(r.notes)+'</div>':'')+'<div class="row no-print" style="margin-top:10px">'+del+'</div></article>'}).join('')}
 function addGiverName(name){name=String(name||'').trim();if(!name)return false;var exists=state.givers.some(function(n){return n.toLowerCase()===name.toLowerCase()});if(!exists){state.givers=cleanNames(state.givers.concat([name]));save()}return !exists}
 function renderGiverChips(){var cur=$('giver').value.trim().toLowerCase();if(!state.givers.length){$('giver-chips').innerHTML='<span class="dim">No saved names yet. Add a name below, or save an offering with a giver name.</span>';return}$('giver-chips').innerHTML=state.givers.map(function(name){if(confirmRemoveName===name)return '<span class="giver-chip-wrap"><button type="button" class="giver-chip" data-giver-pick="'+esc(name)+'">Remove '+esc(name)+'?</button><button type="button" class="giver-remove confirm" data-giver-remove-confirm="'+esc(name)+'" aria-label="Confirm remove '+esc(name)+'">Yes</button><button type="button" class="giver-remove" data-giver-remove-cancel="1" aria-label="Keep '+esc(name)+'">Keep</button></span>';return '<span class="giver-chip-wrap"><button type="button" class="giver-chip'+(cur===name.toLowerCase()?' selected':'')+'" data-giver-pick="'+esc(name)+'">'+esc(name)+'</button><button type="button" class="giver-remove" data-giver-remove="'+esc(name)+'" aria-label="Remove '+esc(name)+' from list">×</button></span>'}).join('')}
@@ -365,43 +369,58 @@ function paintActiveSuggestion(){var box=$('giver-suggestions');if(!box)return;A
 function renderSuggestions(){var box=$('giver-suggestions'),input=$('giver'),hint=$('giver-hint');if(!box||!input)return;var q=input.value.trim();if(q.length<3){hideSuggestions();if(hint)hint.textContent='Type 3 letters to search names';return}var list=suggestionsFor(q);suggestionNames=list;activeSuggestion=list.length?0:-1;if(hint)hint.textContent=list.length?('Names database: '+list.length+' match'+(list.length===1?'':'es')+' — tap name'):'No matching name in database — type full name, it will save';if(!list.length){box.innerHTML='<div class="suggestion-empty">No matching name — type full name, it will save to database</div>';box.hidden=false;input.setAttribute('aria-expanded','true');return}var totals={};giverTotals(state.records).forEach(function(g){totals[g.name.toLowerCase()]=g});box.innerHTML=list.map(function(name,i){var g=totals[name.toLowerCase()];var meta=g?(fmt(g.total)+' · '+g.count+' time'+(g.count===1?'':'s')):'Saved name';return '<button type="button" class="suggestion'+(i===activeSuggestion?' active':'')+'" role="option" id="giver-option-'+i+'" aria-selected="'+(i===activeSuggestion?'true':'false')+'" data-suggest="'+esc(name)+'"><span class="sname">'+esc(name)+'</span><span class="smeta">'+esc(meta)+'</span></button>'}).join('');box.hidden=false;input.setAttribute('aria-expanded','true');paintActiveSuggestion()}
 function chooseSuggestion(name){if(!name)return;$('giver').value=name;hideSuggestions();var hint=$('giver-hint');if(hint)hint.textContent='Name selected: '+name;renderGiverChips();$('amount').focus()}
 function giverTotals(list){var map={};list.forEach(function(r){var name=(r.giver||'').trim()||'Anonymous';if(!map[name])map[name]={name:name,total:0,count:0};map[name].total+=Number(r.amount)||0;map[name].count++});return Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return b.total-a.total||a.name.localeCompare(b.name)})}
-function renderGiverSummary(){var m=$('filter-month').value||todayISO().slice(0,7);var month=state.records.filter(function(r){return r.date.slice(0,7)===m});function block(title,list){var rows=giverTotals(list);if(!rows.length)return '<h3 style="margin:14px 0 0">'+esc(title)+'</h3><div class="empty">No givers yet.</div>';return '<h3 style="margin:14px 0 0">'+esc(title)+'</h3>'+rows.map(function(g){return '<button type="button" class="giver-row" data-giver-search="'+esc(g.name)+'"><span><span class="gname">'+esc(g.name)+'</span> <span class="gcount">('+g.count+' time'+(g.count===1?'':'s')+')</span></span><span class="gtotal">'+esc(fmt(g.total))+'</span></button>'}).join('')}$('giver-summary-body').innerHTML=block('Selected month — '+m,month)+block('All time',state.records)}
+function renderGiverSummary(){var m=$('filter-month').value||todayISO().slice(0,7);var month=state.records.filter(function(r){return r.date.slice(0,7)===m});function block(title,list){var rows=giverTotals(list);if(!rows.length)return '<h3 style="margin:14px 0 0">'+esc(title)+'</h3><div class="empty">No givers yet.</div>';return '<h3 style="margin:14px 0 0">'+esc(title)+'</h3>'+rows.map(function(g){return '<button type="button" class="giver-row" data-giver-search="'+esc(g.name)+'"><span><span class="gname">'+esc(g.name)+'</span> <span class="gcount">('+g.count+' time'+(g.count===1?'':'s')+')</span></span><span class="gtotal">'+esc(fmt(g.total))+'</span></button>'}).join('')}$('giver-summary-body').innerHTML=block('Selected month — '+m,month)}
 
 function monthLabel(m){var parts=m.split('-');var names=['January','February','March','April','May','June','July','August','September','October','November','December'];return (names[Number(parts[1])-1]||m)+' '+parts[0]}
 function groupDetailed(list,field,order){var map={};list.forEach(function(r){if(!map[r[field]])map[r[field]]={name:r[field],total:0,count:0};map[r[field]].total+=Number(r.amount)||0;map[r[field]].count++});return order.filter(function(k){return map[k]}).map(function(k){return map[k]})}
-function renderReport(){var m=$('filter-month').value||todayISO().slice(0,7);var month=state.records.filter(function(r){return r.date.slice(0,7)===m});var today=state.records.filter(function(r){return r.date===todayISO()});var grand=sum(month);
-function cards(){return '<div class="report-cards">'
-+'<div class="report-card"><div class="lab">Today</div><div class="amt">'+esc(fmt(sum(today)))+'</div><div class="cnt">'+today.length+' record'+(today.length===1?'':'s')+'</div></div>'
-+'<div class="report-card"><div class="lab">'+esc(monthLabel(m))+'</div><div class="amt">'+esc(fmt(grand))+'</div><div class="cnt">'+month.length+' record'+(month.length===1?'':'s')+'</div></div>'
-+'<div class="report-card"><div class="lab">All time</div><div class="amt">'+esc(fmt(sum(state.records)))+'</div><div class="cnt">'+state.records.length+' record'+(state.records.length===1?'':'s')+'</div></div></div>'}
-function groupTable(title,rows){var body=rows.length?rows.map(function(r){var pct=grand?Math.round(r.total/grand*1000)/10:0;return '<tr><td>'+esc(r.name)+'</td><td class="num">'+r.count+'</td><td class="num">'+pct+'%</td><td class="num">'+esc(fmt(r.total))+'</td></tr>'}).join(''):'<tr><td colspan="4">No records</td></tr>';
-return '<h3>'+title+'</h3><div class="table-wrap"><table><thead><tr><th>'+title.replace('By ','')+'</th><th class="num">Count</th><th class="num">Share</th><th class="num">Amount</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td>Total</td><td class="num">'+month.length+'</td><td class="num">'+(grand?'100%':'—')+'</td><td class="num">'+esc(fmt(grand))+'</td></tr></tfoot></table></div>'}
-var monthGivers={},allGivers={};
-giverTotals(month).forEach(function(g){monthGivers[g.name]=g});
-giverTotals(state.records).forEach(function(g){allGivers[g.name]=g});
-var giverNames=Object.keys(monthGivers).sort(function(a,b){return monthGivers[b].total-monthGivers[a].total||a.localeCompare(b)});
-var giverBody=giverNames.length?giverNames.map(function(name){var g=monthGivers[name],a=allGivers[name]||{total:0,count:0};return '<tr><td>'+esc(name)+'</td><td class="num">'+g.count+'</td><td class="num">'+esc(fmt(g.total))+'</td><td class="num">'+esc(fmt(a.total))+'</td></tr>'}).join(''):'<tr><td colspan="4">No givers this month</td></tr>';
-var giverTable='<h3>Giver summary</h3><div class="table-wrap"><table><thead><tr><th>Giver</th><th class="num">Times</th><th class="num">'+esc(monthLabel(m))+'</th><th class="num">All time</th></tr></thead><tbody>'+giverBody+'</tbody><tfoot><tr><td>Total</td><td class="num">'+month.length+'</td><td class="num">'+esc(fmt(grand))+'</td><td class="num">'+esc(fmt(sum(state.records)))+'</td></tr></tfoot></table></div>';
+var DENOMINATIONS=[1,5,10,20,25,50,100];
+function denominationTotals(list){var rows=DENOMINATIONS.map(function(v){return{name:fmt(v),value:v,count:0,total:0}});var other={name:'Other amounts',value:null,count:0,total:0};(list||[]).forEach(function(r){var a=Number(r.amount)||0;var row=rows.filter(function(x){return Math.abs(a-x.value)<0.0005})[0]||other;row.count++;row.total+=a});rows.push(other);return rows}
+function denominationTable(title,list,grand){var rows=denominationTotals(list);var body=rows.map(function(r){var pct=grand?Math.round(r.total/grand*1000)/10:0;return '<tr><td>'+esc(r.name)+'</td><td class="num">'+r.count+'</td><td class="num">'+pct+'%</td><td class="num">'+esc(fmt(r.total))+'</td></tr>'}).join('');return '<h3>'+esc(title)+'</h3><div class="table-wrap"><table><thead><tr><th>Denomination</th><th class="num">Count</th><th class="num">Share</th><th class="num">Amount</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td>Total</td><td class="num">'+list.length+'</td><td class="num">'+(grand?'100%':'—')+'</td><td class="num">'+esc(fmt(grand))+'</td></tr></tfoot></table></div>'}
+var reportMode='monthly';
+function setReportMode(mode){reportMode=mode==='complete'?'complete':'monthly';$('report-title').textContent=reportMode==='complete'?'Complete total report':'Monthly report';$('report-mode-monthly').setAttribute('aria-pressed',reportMode==='monthly'?'true':'false');$('report-mode-complete').setAttribute('aria-pressed',reportMode==='complete'?'true':'false');$('report-mode-monthly').classList.toggle('active-mode',reportMode==='monthly');$('report-mode-complete').classList.toggle('active-mode',reportMode==='complete');renderReport()}
+function renderReport(){
+var m=$('filter-month').value||todayISO().slice(0,7);
+var month=state.records.filter(function(r){return r.date.slice(0,7)===m});
+var complete=reportMode==='complete';
+var list=complete?state.records.slice():month;
+var grand=sum(list);
+function groupTable(title,rows){
+ var body=rows.length?rows.map(function(r){var pct=grand?Math.round(r.total/grand*1000)/10:0;return '<tr><td>'+esc(r.name)+'</td><td class="num">'+r.count+'</td><td class="num">'+pct+'%</td><td class="num">'+esc(fmt(r.total))+'</td></tr>'}).join(''):'<tr><td colspan="4">No records</td></tr>';
+ return '<h3>'+title+'</h3><div class="table-wrap"><table><thead><tr><th>'+title.replace('By ','')+'</th><th class="num">Count</th><th class="num">Share</th><th class="num">Amount</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td>Total</td><td class="num">'+list.length+'</td><td class="num">'+(grand?'100%':'—')+'</td><td class="num">'+esc(fmt(grand))+'</td></tr></tfoot></table></div>'}
+function giverTable(title,rows,amountLabel){
+ var body=rows.length?rows.map(function(g){return '<tr><td>'+esc(g.name)+'</td><td class="num">'+g.count+'</td><td class="num">'+esc(fmt(g.total))+'</td></tr>'}).join(''):'<tr><td colspan="3">No givers</td></tr>';
+ return '<h3>'+title+'</h3><div class="table-wrap"><table><thead><tr><th>Giver</th><th class="num">Times</th><th class="num">'+esc(amountLabel)+'</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td>Total</td><td class="num">'+list.length+'</td><td class="num">'+esc(fmt(grand))+'</td></tr></tfoot></table></div>'}
+var head='<div class="report-head"><p class="rname">⛪ Rephidim</p><p class="rtitle">'+(complete?'Church Offerings Complete Total Report':'Church Offerings Monthly Report')+'</p></div>'
++'<div class="report-meta"><span>Period: '+(complete?'Complete total — all months separate below':esc(monthLabel(m))+' only')+'</span><span>Generated: '+esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))+'</span><span>Currency: '+esc(state.currency.trim())+'</span></div>';
+var card='<div class="report-cards"><div class="report-card"><div class="lab">'+(complete?'Complete total':esc(monthLabel(m))+' total')+'</div><div class="amt">'+esc(fmt(grand))+'</div><div class="cnt">'+list.length+' record'+(list.length===1?'':'s')+'</div></div></div>';
+var signatures='<div class="signatures"><div class="sig">Prepared by</div><div class="sig">Checked by</div></div>';
+if(complete){
+ var byMonth={};state.records.forEach(function(r){var k=r.date.slice(0,7);if(!byMonth[k])byMonth[k]={month:k,count:0,total:0};byMonth[k].count++;byMonth[k].total+=Number(r.amount)||0});
+ var months=Object.keys(byMonth).sort().map(function(k){return byMonth[k]});
+ var monthBody=months.length?months.map(function(r){return '<tr><td>'+esc(monthLabel(r.month))+'</td><td class="num">'+r.count+'</td><td class="num">'+esc(fmt(r.total))+'</td></tr>'}).join(''):'<tr><td colspan="3">No records</td></tr>';
+ var monthTable='<h3>Month by month</h3><div class="table-wrap"><table><thead><tr><th>Month</th><th class="num">Count</th><th class="num">Total</th></tr></thead><tbody>'+monthBody+'</tbody><tfoot><tr><td>Complete total</td><td class="num">'+state.records.length+'</td><td class="num">'+esc(fmt(grand))+'</td></tr></tfoot></table></div>';
+ $('report-body').innerHTML=head+card+monthTable+groupTable('By type',groupDetailed(list,'type',TYPES))+groupTable('By payment',groupDetailed(list,'payment',PAYMENTS))+denominationTable('Amounts by denomination — complete total',list,grand)+giverTable('Giver summary — complete total',giverTotals(list),'Complete total')+signatures;
+ return;
+}
 var detail=month.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.created||0)-(b.created||0)});
 var detailBody=detail.length?detail.map(function(r,i){return '<tr><td class="num">'+(i+1)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.giver||'Anonymous')+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.payment)+'</td><td class="num">'+esc(fmt(r.amount))+'</td><td>'+esc(r.notes||'')+'</td></tr>'}).join(''):'<tr><td colspan="7">No records this month</td></tr>';
-var detailTable='<h3>Detailed records</h3><div class="table-wrap"><table><thead><tr><th class="num">#</th><th>Date</th><th>Giver</th><th>Type</th><th>Payment</th><th class="num">Amount</th><th>Notes</th></tr></thead><tbody>'+detailBody+'</tbody><tfoot><tr><td colspan="5">Grand total — '+esc(monthLabel(m))+'</td><td class="num">'+esc(fmt(grand))+'</td><td></td></tr></tfoot></table></div>';
-$('report-body').innerHTML='<div class="report-head"><p class="rname">⛪ Rephidim</p><p class="rtitle">Church Offerings Report</p></div>'
-+'<div class="report-meta"><span>Period: '+esc(monthLabel(m))+'</span><span>Generated: '+esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))+'</span><span>Currency: '+esc(state.currency.trim())+'</span></div>'
-+cards()+groupTable('By type',groupDetailed(month,'type',TYPES))+groupTable('By payment',groupDetailed(month,'payment',PAYMENTS))+giverTable+detailTable
-+'<div class="signatures"><div class="sig">Prepared by</div><div class="sig">Checked by</div></div>'}
+var detailTable='<h3>Detailed records — '+esc(monthLabel(m))+'</h3><div class="table-wrap"><table><thead><tr><th class="num">#</th><th>Date</th><th>Giver</th><th>Type</th><th>Payment</th><th class="num">Amount</th><th>Notes</th></tr></thead><tbody>'+detailBody+'</tbody><tfoot><tr><td colspan="5">Grand total — '+esc(monthLabel(m))+'</td><td class="num">'+esc(fmt(grand))+'</td><td></td></tr></tfoot></table></div>';
+$('report-body').innerHTML=head+card+groupTable('By type',groupDetailed(month,'type',TYPES))+groupTable('By payment',groupDetailed(month,'payment',PAYMENTS))+denominationTable('Amounts by denomination — '+monthLabel(m),month,grand)+giverTable('Giver summary — '+monthLabel(m),giverTotals(month),monthLabel(m))+detailTable+signatures}
+
 function renderLastBackup(){$('last-backup').textContent=state.lastBackup?('Last backup: '+new Date(state.lastBackup).toLocaleString()):'Last backup: not yet taken on this device'}
 
 function paintChips(){Array.prototype.forEach.call(document.querySelectorAll('[data-type-chip]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-type-chip')===$('type').value?'true':'false')});Array.prototype.forEach.call(document.querySelectorAll('[data-payment-chip]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-payment-chip')===$('payment').value?'true':'false')})}
 function paintDateLabel(){var v=$('date').value||todayISO();var label=v===todayISO()?'Today · '+v:v;$('date-label').textContent=label}
+function paintQuickAmounts(){var v=parseFloat($('amount').value);Array.prototype.forEach.call(document.querySelectorAll('[data-quick-amount]'),function(b){b.setAttribute('aria-pressed',Math.abs(v-Number(b.getAttribute('data-quick-amount')))<0.0005?'true':'false')})}
 function paintCurrency(){var c=state.currency.trim();$('amount-currency').textContent=c;Array.prototype.forEach.call(document.querySelectorAll('[data-quick-amount]'),function(b){b.textContent=c+' '+b.getAttribute('data-quick-amount')})}
 function setNotesOpen(open){$('notes-wrap').hidden=!open;$('notes-toggle').setAttribute('aria-expanded',open?'true':'false');$('notes-toggle').textContent=open?'Hide note':'+ Add note'}
 function setDateOpen(open){$('date-wrap').hidden=!open;$('date-toggle').setAttribute('aria-expanded',open?'true':'false');$('date-toggle').textContent=open?'Hide date':'Change date'}
-function render(){paintChips();paintDateLabel();paintCurrency();renderLastBackup();renderGiverChips();renderTotals();renderSummary();renderGiverSummary();renderReport();renderRecords()}
-function resetForm(keepChoices){var type=keepChoices?$('type').value:'Offering',payment=keepChoices?$('payment').value:'Cash',date=keepChoices?($('date').value||todayISO()):todayISO();editingId=null;confirmDeleteId=null;$('giver').value='';$('amount').value='';$('notes').value='';$('date').value=date;$('type').value=type;$('payment').value=payment;$('form-title').textContent='Add offering';$('save-btn').textContent='Save offering';$('cancel-edit').hidden=true;$('error').hidden=true;confirmRemoveName=null;setNotesOpen(false);setDateOpen(false);hideSuggestions();paintChips();paintDateLabel();paintCurrency();renderGiverChips()}
+function render(){paintChips();paintDateLabel();paintCurrency();paintQuickAmounts();renderLastBackup();renderGiverChips();renderTotals();renderSummary();renderGiverSummary();renderReport();renderRecords()}
+function resetForm(keepChoices){var type=keepChoices?$('type').value:'Offering',payment=keepChoices?$('payment').value:'Cash',date=keepChoices?($('date').value||todayISO()):todayISO();editingId=null;confirmDeleteId=null;$('giver').value='';$('amount').value='';$('notes').value='';$('date').value=date;$('type').value=type;$('payment').value=payment;$('form-title').textContent='Add offering';$('save-btn').textContent='Save offering';$('cancel-edit').hidden=true;$('error').hidden=true;confirmRemoveName=null;setNotesOpen(false);setDateOpen(false);hideSuggestions();paintChips();paintDateLabel();paintCurrency();paintQuickAmounts();renderGiverChips()}
 function showError(msg){var el=$('error');el.textContent=msg;el.hidden=false}
 $('form').addEventListener('submit',function(e){e.preventDefault();var amount=parseFloat($('amount').value);if(!$('date').value){showError('Choose a date.');return}if(!(amount>0)){showError('Amount must be more than 0.');return}var data={date:$('date').value,amount:amount,giver:$('giver').value.trim(),type:$('type').value,payment:$('payment').value,notes:$('notes').value.trim()};var wasEdit=!!editingId;if(editingId){var r=state.records.filter(function(x){return x.id===editingId})[0];if(r)Object.assign(r,data)}else{data.id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);data.created=Date.now();state.records.push(data)}if(data.giver)addGiverName(data.giver);save();var savedName=data.giver||'Anonymous';resetForm(true);render();toast((wasEdit?'Updated ✓ ':'Saved ✓ ')+savedName+' · '+fmt(amount));try{$('giver').focus()}catch(e){}});
 $('cancel-edit').addEventListener('click',function(){resetForm();render()});
-$('records').addEventListener('click',function(e){var edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]'),conf=e.target.closest('[data-del-confirm]'),cancel=e.target.closest('[data-del-cancel]');if(edit){var r=state.records.filter(function(x){return x.id===edit.getAttribute('data-edit')})[0];if(!r)return;editingId=r.id;confirmDeleteId=null;$('date').value=r.date;$('amount').value=r.amount;$('giver').value=r.giver||'';$('type').value=r.type;$('payment').value=r.payment;$('notes').value=r.notes||'';setDateOpen(r.date!==todayISO());setNotesOpen(!!r.notes);paintChips();paintDateLabel();hideSuggestions();renderGiverChips();$('form-title').textContent='Edit offering';$('save-btn').textContent='Save changes';$('cancel-edit').hidden=false;try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}else if(del){confirmDeleteId=del.getAttribute('data-del');renderRecords()}else if(cancel){confirmDeleteId=null;renderRecords()}else if(conf){state.records=state.records.filter(function(x){return x.id!==conf.getAttribute('data-del-confirm')});confirmDeleteId=null;save();render();toast('Record deleted')}});
+$('records').addEventListener('click',function(e){var edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]'),conf=e.target.closest('[data-del-confirm]'),cancel=e.target.closest('[data-del-cancel]');if(edit){var r=state.records.filter(function(x){return x.id===edit.getAttribute('data-edit')})[0];if(!r)return;editingId=r.id;confirmDeleteId=null;$('date').value=r.date;$('amount').value=r.amount;$('giver').value=r.giver||'';$('type').value=r.type;$('payment').value=r.payment;$('notes').value=r.notes||'';setDateOpen(r.date!==todayISO());setNotesOpen(!!r.notes);paintChips();paintDateLabel();paintQuickAmounts();hideSuggestions();renderGiverChips();$('form-title').textContent='Edit offering';$('save-btn').textContent='Save changes';$('cancel-edit').hidden=false;try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}else if(del){confirmDeleteId=del.getAttribute('data-del');renderRecords()}else if(cancel){confirmDeleteId=null;renderRecords()}else if(conf){state.records=state.records.filter(function(x){return x.id!==conf.getAttribute('data-del-confirm')});confirmDeleteId=null;save();render();toast('Record deleted')}});
 ['search','filter-month','filter-type'].forEach(function(id){$(id).addEventListener('input',function(){renderSummary();renderGiverSummary();renderReport();renderRecords()});$(id).addEventListener('change',function(){renderSummary();renderGiverSummary();renderReport();renderRecords()})});
 $('clear-filter').addEventListener('click',function(){$('search').value='';$('filter-month').value='';$('filter-type').value='';renderSummary();renderGiverSummary();renderReport();renderRecords()});
 $('giver-chips').addEventListener('click',function(e){var pick=e.target.closest('[data-giver-pick]'),rem=e.target.closest('[data-giver-remove]'),conf=e.target.closest('[data-giver-remove-confirm]'),cancel=e.target.closest('[data-giver-remove-cancel]');if(conf){var name=conf.getAttribute('data-giver-remove-confirm');state.givers=state.givers.filter(function(n){return n!==name});if($('giver').value.trim()===name)$('giver').value='';confirmRemoveName=null;save();renderGiverChips();toast('Name removed: '+name)}else if(cancel){confirmRemoveName=null;hideSuggestions();renderGiverChips()}else if(rem){confirmRemoveName=rem.getAttribute('data-giver-remove');renderGiverChips()}else if(pick){var n=pick.getAttribute('data-giver-pick');$('giver').value=($('giver').value.trim().toLowerCase()===n.toLowerCase())?'':n;renderGiverChips()}});
@@ -416,6 +435,8 @@ document.addEventListener('click',function(e){if(!e.target.closest('.suggest-wra
 $('manage-names-toggle').addEventListener('click',function(){var panel=$('manage-names-panel');var open=panel.hidden;panel.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Hide names':'Manage names';if(open)renderGiverChips()});
 $('giver-summary-toggle').addEventListener('click',function(){var wrap=$('giver-summary-wrap');var open=wrap.hidden;wrap.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Hide giver summary':'Show giver summary';if(open)renderGiverSummary()});
 $('giver-summary-body').addEventListener('click',function(e){var b=e.target.closest('[data-giver-search]');if(!b)return;$('search').value=b.getAttribute('data-giver-search');renderSummary();renderGiverSummary();renderRecords();toast(b.getAttribute('data-giver-search')+': '+$('filter-count').textContent);var rec=document.querySelector('[aria-label="Records"]');if(rec&&rec.scrollIntoView)rec.scrollIntoView({behavior:'smooth'})});
+$('report-mode-monthly').addEventListener('click',function(){setReportMode('monthly')});
+$('report-mode-complete').addEventListener('click',function(){setReportMode('complete')});
 $('report-toggle').addEventListener('click',function(){var wrap=$('report-wrap');var open=wrap.hidden;wrap.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Hide report':'Show report';if(open)renderReport()});
 $('currency').value=state.currency;
 $('currency').addEventListener('change',function(){state.currency=$('currency').value;save();paintCurrency();render();toast('Currency saved: '+state.currency.trim())});
@@ -458,7 +479,7 @@ async function saveTextFile(name,text,type,ext,description,label){
   return showSaveChoice(name,text,type,label);
 }
 $('export-csv').addEventListener('click',async function(){if(!state.records.length){toast('No records to export yet');return}var name='rephidim-offerings-'+todayISO()+'.csv';var r=await saveTextFile(name,'\ufeff'+csvText(),'text/csv;charset=utf-8','.csv','CSV file','CSV export');if(r.method==='cancelled')toast('CSV export cancelled');else if(r.method==='picker')toast('CSV saved ✓ '+r.name);else if(r.method==='share')toast('CSV shared ✓ '+r.name);else toast('CSV downloaded ✓ Check Downloads folder')});
-$('print-btn').addEventListener('click',function(){window.print()});
+$('print-btn').addEventListener('click',function(){renderReport();window.print()});
 function backupText(){return JSON.stringify({app:'rephidim-offerings',version:2,currency:state.currency,givers:state.givers,records:state.records,lastBackup:state.lastBackup||''},null,2)}
 function markBackupDone(){state.lastBackup=new Date().toISOString();save();renderLastBackup()}
 $('backup-btn').addEventListener('click',async function(){var name='rephidim-offerings-backup-'+todayISO()+'.json';var r=await saveTextFile(name,backupText(),'application/json','.json','Rephidim backup','Rephidim backup');if(r.method==='cancelled'){toast('Backup cancelled — no file saved');return}markBackupDone();if(r.method==='picker')toast('Backup saved ✓ '+r.name);else if(r.method==='share')toast('Backup shared ✓ Keep the file safe');else toast('Backup downloaded ✓ Check Downloads folder, keep it safe')});
@@ -474,12 +495,13 @@ $('restore-file').addEventListener('change',function(){var f=$('restore-file').f
 
 Array.prototype.forEach.call(document.querySelectorAll('[data-type-chip]'),function(b){b.addEventListener('click',function(){$('type').value=b.getAttribute('data-type-chip');paintChips()})});
 Array.prototype.forEach.call(document.querySelectorAll('[data-payment-chip]'),function(b){b.addEventListener('click',function(){$('payment').value=b.getAttribute('data-payment-chip');paintChips()})});
-Array.prototype.forEach.call(document.querySelectorAll('[data-quick-amount]'),function(b){b.addEventListener('click',function(){$('amount').value=b.getAttribute('data-quick-amount');try{$('amount').focus()}catch(e){}})});
+Array.prototype.forEach.call(document.querySelectorAll('[data-quick-amount]'),function(b){b.addEventListener('click',function(){$('amount').value=b.getAttribute('data-quick-amount');paintQuickAmounts();try{$('amount').focus()}catch(e){}})});
+$('amount').addEventListener('input',paintQuickAmounts);$('amount').addEventListener('change',paintQuickAmounts);
 $('date-toggle').addEventListener('click',function(){setDateOpen($('date-wrap').hidden);if(!$('date-wrap').hidden)try{$('date').focus()}catch(e){}});
 $('date').addEventListener('change',paintDateLabel);
 $('notes-toggle').addEventListener('click',function(){setNotesOpen($('notes-wrap').hidden);if(!$('notes-wrap').hidden)try{$('notes').focus()}catch(e){}});
 resetForm();render();
-window.__offerings={getState:function(){return state},csvText:csvText,backupText:backupText,restoreText:restoreText,parseBackup:parseBackup,saveTextFile:saveTextFile,fmt:fmt,filtered:filtered,render:render,addGiverName:addGiverName,giverTotals:giverTotals,suggestionsFor:suggestionsFor,renderReport:renderReport};
+window.__offerings={getState:function(){return state},csvText:csvText,backupText:backupText,restoreText:restoreText,parseBackup:parseBackup,saveTextFile:saveTextFile,fmt:fmt,filtered:filtered,render:render,addGiverName:addGiverName,giverTotals:giverTotals,denominationTotals:denominationTotals,suggestionsFor:suggestionsFor,renderReport:renderReport,setReportMode:setReportMode,getReportMode:function(){return reportMode}};
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
