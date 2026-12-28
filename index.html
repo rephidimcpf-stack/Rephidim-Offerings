@@ -197,13 +197,41 @@ main{max-width:none;padding:0}
 .table-wrap{overflow:visible}
 }
 
+
+/* Easy mobile entry */
+#form{padding:14px}
+.date-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 4px}
+#date-label{font-weight:750;color:var(--dim);font-size:14px}
+.small-toggle{background:transparent;border:0;color:var(--accent);padding:6px 8px;min-height:44px;font-size:14px}
+#giver{font-size:18px;min-height:52px;font-weight:650}
+.amount-wrap{position:relative}
+.amount-wrap .cur{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:850;color:var(--dim);pointer-events:none}
+#amount{font-size:26px;font-weight:850;min-height:58px;padding-left:58px;text-align:left}
+.quick-amounts,.choice-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:7px}
+.choice-chips{grid-template-columns:repeat(3,1fr)}
+.quick-amounts button,.choice-chip{min-height:48px;padding:8px 4px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:15px;border-radius:999px}
+.choice-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:850}
+@media(prefers-color-scheme:dark){.choice-chip[aria-pressed="true"]{color:#180d24}}
+.quick-amounts button:active,.choice-chip:active{transform:scale(.97)}
+.entry-label{margin:13px 0 4px}
+.save-bar{position:sticky;bottom:10px;z-index:40;margin-top:14px;background:var(--surface);padding:6px 0 2px}
+.save-bar .primary{margin-top:0;min-height:58px;font-size:19px;border-radius:16px}
+#cancel-edit{width:100%;margin-top:8px}
+.hidden-select{display:none!important}
+@media(max-width:640px){
+ #form{padding:12px}
+ .head{padding:11px 13px}.head h1{font-size:20px}.head p{font-size:12px}
+ .totals{margin-top:8px}.total{padding:7px 5px}.total .amt{font-size:15px}
+ .entry-label{margin-top:11px}
+ .toast{bottom:86px}
+}
 </style>
 </head>
 <body>
 <main>
   <div class="head">
     <h1>⛪ Rephidim</h1>
-    <p>Church offerings record · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2026-12-28-mobile-compact</p>
+    <p>Church offerings record · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2026-12-28-easy-entry</p>
   </div>
   <h1 class="print-title">Rephidim — Church Offerings Record</h1>
   <section class="totals" aria-label="Totals">
@@ -213,9 +241,44 @@ main{max-width:none;padding:0}
   </section>
   <form class="card no-print" id="form">
     <h2 id="form-title">Add offering</h2>
+    <div class="date-row"><span id="date-label">Today</span><button type="button" class="small-toggle" id="date-toggle" aria-expanded="false" aria-controls="date-wrap">Change date</button></div>
+    <div id="date-wrap" hidden><label for="date">Date</label><input id="date" type="date" required></div>
+    <label class="entry-label" for="giver">Giver name (type 3 letters)</label>
+    <div class="suggest-wrap"><input id="giver" placeholder="Type 3 letters, or blank = Anonymous" autocomplete="off" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-autocomplete="list" aria-controls="giver-suggestions"><span class="dropdown-arrow" aria-hidden="true">▾</span><div class="suggestions" id="giver-suggestions" role="listbox" aria-label="Matching giver names" hidden></div></div>
+    <p class="dim giver-hint" id="giver-hint">Type 3 letters to search names</p>
+    <label class="entry-label" for="amount">Amount</label>
+    <div class="amount-wrap"><span class="cur" id="amount-currency">BD</span><input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0.000" required></div>
+    <div class="quick-amounts" aria-label="Quick amounts">
+      <button type="button" data-quick-amount="1">BD 1</button><button type="button" data-quick-amount="5">BD 5</button><button type="button" data-quick-amount="10">BD 10</button><button type="button" data-quick-amount="20">BD 20</button>
+    </div>
+    <label class="entry-label" id="type-label">Type</label>
+    <div class="choice-chips" role="group" aria-labelledby="type-label">
+      <button type="button" class="choice-chip" data-type-chip="Offering" aria-pressed="true">Offering</button>
+      <button type="button" class="choice-chip" data-type-chip="Tithe" aria-pressed="false">Tithe</button>
+      <button type="button" class="choice-chip" data-type-chip="Special offering" aria-pressed="false">Special</button>
+      <button type="button" class="choice-chip" data-type-chip="Building fund" aria-pressed="false">Building</button>
+      <button type="button" class="choice-chip" data-type-chip="Mission" aria-pressed="false">Mission</button>
+      <button type="button" class="choice-chip" data-type-chip="Other" aria-pressed="false">Other</button>
+    </div>
+    <select id="type" class="hidden-select" aria-hidden="true" tabindex="-1"><option>Tithe</option><option selected>Offering</option><option>Special offering</option><option>Building fund</option><option>Mission</option><option>Other</option></select>
+    <label class="entry-label" id="payment-label">Payment</label>
+    <div class="choice-chips" role="group" aria-labelledby="payment-label">
+      <button type="button" class="choice-chip" data-payment-chip="Cash" aria-pressed="true">Cash</button>
+      <button type="button" class="choice-chip" data-payment-chip="Benefit Pay" aria-pressed="false">Benefit Pay</button>
+      <button type="button" class="choice-chip" data-payment-chip="Bank transfer" aria-pressed="false">Bank</button>
+      <button type="button" class="choice-chip" data-payment-chip="Online/UPI" aria-pressed="false">Online</button>
+      <button type="button" class="choice-chip" data-payment-chip="Cheque" aria-pressed="false">Cheque</button>
+      <button type="button" class="choice-chip" data-payment-chip="Other" aria-pressed="false">Other</button>
+    </div>
+    <select id="payment" class="hidden-select" aria-hidden="true" tabindex="-1"><option>Cash</option><option>Benefit Pay</option><option>Bank transfer</option><option>Online/UPI</option><option>Cheque</option><option>Other</option></select>
+    <button type="button" class="small-toggle" id="notes-toggle" aria-expanded="false" aria-controls="notes-wrap">+ Add note</button>
+    <div id="notes-wrap" hidden><label for="notes">Notes (optional)</label><textarea id="notes" placeholder="Any note…"></textarea></div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="save-bar"><button type="submit" class="primary" id="save-btn">Save offering</button></div>
+    <button type="button" class="ghost" id="cancel-edit" hidden>Cancel edit</button>
     <div id="giver-names-wrap">
       <div class="toggle-row">
-        <span class="dim" style="font-size:14px">Giver names are hidden. Type first 3 letters of a name below and that name will show to tap.</span>
+        <span class="dim" style="font-size:13px">Names hidden in database.</span>
         <button type="button" class="toggle-btn" id="manage-names-toggle" aria-expanded="false" aria-controls="manage-names-panel">Manage names</button>
       </div>
       <div id="manage-names-panel" hidden>
@@ -228,18 +291,6 @@ main{max-width:none;padding:0}
         <p class="dim" style="margin:6px 0 0;font-size:14px">Tap a name to fill it, × removes name. New name typed in Giver name is saved automatically when offering is saved. Blank = Anonymous.</p>
       </div>
     </div>
-    <div class="grid">
-      <div><label for="date">Date</label><input id="date" type="date" required></div>
-      <div><label for="amount">Amount</label><input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="Example: 10.500" required></div>
-      <div><label for="giver">Giver name (type 3 letters)</label><div class="suggest-wrap"><input id="giver" placeholder="Type 3 letters of name, or blank = Anonymous" autocomplete="off" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-autocomplete="list" aria-controls="giver-suggestions"><span class="dropdown-arrow" aria-hidden="true">▾</span><div class="suggestions" id="giver-suggestions" role="listbox" aria-label="Matching giver names" hidden></div></div><p class="dim giver-hint" id="giver-hint">Type 3 letters to search names</p></div>
-      <div><label for="type">Type</label><select id="type"><option>Tithe</option><option selected>Offering</option><option>Special offering</option><option>Building fund</option><option>Mission</option><option>Other</option></select></div>
-      <div><label for="payment">Payment</label><select id="payment"><option>Cash</option><option>Benefit Pay</option><option>Bank transfer</option><option>Online/UPI</option><option>Cheque</option><option>Other</option></select></div>
-    </div>
-    <label for="notes">Notes (optional)</label>
-    <textarea id="notes" placeholder="Any note…"></textarea>
-    <p class="error" id="error" role="alert" hidden></p>
-    <button type="submit" class="primary" id="save-btn">Save offering</button>
-    <button type="button" class="ghost" id="cancel-edit" hidden style="width:100%;margin-top:8px">Cancel edit</button>
   </form>
   <section class="card no-print" aria-label="Search and filter">
     <h2>Search &amp; filter</h2>
@@ -278,7 +329,7 @@ main{max-width:none;padding:0}
     </div>
     <p class="dim" style="margin:12px 0 0">Records stay on this phone/device. Backup lets you choose where to save: folder picker on computer, share sheet on phone (Drive, Files, WhatsApp). It never downloads silently. Take Backup regularly and keep the file safe.</p>
   </section>
-<p class="dim" style="text-align:center;font-weight:700">Rephidim Offerings · Build 2026-12-28-mobile-compact</p>
+<p class="dim" style="text-align:center;font-weight:700">Rephidim Offerings · Build 2026-12-28-easy-entry</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
@@ -339,12 +390,18 @@ $('report-body').innerHTML='<div class="report-head"><p class="rname">⛪ Rephid
 +cards()+groupTable('By type',groupDetailed(month,'type',TYPES))+groupTable('By payment',groupDetailed(month,'payment',PAYMENTS))+giverTable+detailTable
 +'<div class="signatures"><div class="sig">Prepared by</div><div class="sig">Checked by</div></div>'}
 function renderLastBackup(){$('last-backup').textContent=state.lastBackup?('Last backup: '+new Date(state.lastBackup).toLocaleString()):'Last backup: not yet taken on this device'}
-function render(){renderLastBackup();renderGiverChips();renderTotals();renderSummary();renderGiverSummary();renderReport();renderRecords()}
-function resetForm(){editingId=null;confirmDeleteId=null;$('form').reset();$('date').value=todayISO();$('type').value='Offering';$('payment').value='Cash';$('form-title').textContent='Add offering';$('save-btn').textContent='Save offering';$('cancel-edit').hidden=true;$('error').hidden=true;confirmRemoveName=null;hideSuggestions();renderGiverChips()}
+
+function paintChips(){Array.prototype.forEach.call(document.querySelectorAll('[data-type-chip]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-type-chip')===$('type').value?'true':'false')});Array.prototype.forEach.call(document.querySelectorAll('[data-payment-chip]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-payment-chip')===$('payment').value?'true':'false')})}
+function paintDateLabel(){var v=$('date').value||todayISO();var label=v===todayISO()?'Today · '+v:v;$('date-label').textContent=label}
+function paintCurrency(){var c=state.currency.trim();$('amount-currency').textContent=c;Array.prototype.forEach.call(document.querySelectorAll('[data-quick-amount]'),function(b){b.textContent=c+' '+b.getAttribute('data-quick-amount')})}
+function setNotesOpen(open){$('notes-wrap').hidden=!open;$('notes-toggle').setAttribute('aria-expanded',open?'true':'false');$('notes-toggle').textContent=open?'Hide note':'+ Add note'}
+function setDateOpen(open){$('date-wrap').hidden=!open;$('date-toggle').setAttribute('aria-expanded',open?'true':'false');$('date-toggle').textContent=open?'Hide date':'Change date'}
+function render(){paintChips();paintDateLabel();paintCurrency();renderLastBackup();renderGiverChips();renderTotals();renderSummary();renderGiverSummary();renderReport();renderRecords()}
+function resetForm(keepChoices){var type=keepChoices?$('type').value:'Offering',payment=keepChoices?$('payment').value:'Cash',date=keepChoices?($('date').value||todayISO()):todayISO();editingId=null;confirmDeleteId=null;$('giver').value='';$('amount').value='';$('notes').value='';$('date').value=date;$('type').value=type;$('payment').value=payment;$('form-title').textContent='Add offering';$('save-btn').textContent='Save offering';$('cancel-edit').hidden=true;$('error').hidden=true;confirmRemoveName=null;setNotesOpen(false);setDateOpen(false);hideSuggestions();paintChips();paintDateLabel();paintCurrency();renderGiverChips()}
 function showError(msg){var el=$('error');el.textContent=msg;el.hidden=false}
-$('form').addEventListener('submit',function(e){e.preventDefault();var amount=parseFloat($('amount').value);if(!$('date').value){showError('Choose a date.');return}if(!(amount>0)){showError('Amount must be more than 0.');return}var data={date:$('date').value,amount:amount,giver:$('giver').value.trim(),type:$('type').value,payment:$('payment').value,notes:$('notes').value.trim()};var wasEdit=!!editingId;if(editingId){var r=state.records.filter(function(x){return x.id===editingId})[0];if(r)Object.assign(r,data)}else{data.id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);data.created=Date.now();state.records.push(data)}if(data.giver)addGiverName(data.giver);save();resetForm();render();toast(wasEdit?'Offering updated ✓':'Offering saved ✓ '+fmt(amount))});
+$('form').addEventListener('submit',function(e){e.preventDefault();var amount=parseFloat($('amount').value);if(!$('date').value){showError('Choose a date.');return}if(!(amount>0)){showError('Amount must be more than 0.');return}var data={date:$('date').value,amount:amount,giver:$('giver').value.trim(),type:$('type').value,payment:$('payment').value,notes:$('notes').value.trim()};var wasEdit=!!editingId;if(editingId){var r=state.records.filter(function(x){return x.id===editingId})[0];if(r)Object.assign(r,data)}else{data.id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);data.created=Date.now();state.records.push(data)}if(data.giver)addGiverName(data.giver);save();var savedName=data.giver||'Anonymous';resetForm(true);render();toast((wasEdit?'Updated ✓ ':'Saved ✓ ')+savedName+' · '+fmt(amount));try{$('giver').focus()}catch(e){}});
 $('cancel-edit').addEventListener('click',function(){resetForm();render()});
-$('records').addEventListener('click',function(e){var edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]'),conf=e.target.closest('[data-del-confirm]'),cancel=e.target.closest('[data-del-cancel]');if(edit){var r=state.records.filter(function(x){return x.id===edit.getAttribute('data-edit')})[0];if(!r)return;editingId=r.id;confirmDeleteId=null;$('date').value=r.date;$('amount').value=r.amount;$('giver').value=r.giver||'';$('type').value=r.type;$('payment').value=r.payment;$('notes').value=r.notes||'';hideSuggestions();renderGiverChips();$('form-title').textContent='Edit offering';$('save-btn').textContent='Save changes';$('cancel-edit').hidden=false;try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}else if(del){confirmDeleteId=del.getAttribute('data-del');renderRecords()}else if(cancel){confirmDeleteId=null;renderRecords()}else if(conf){state.records=state.records.filter(function(x){return x.id!==conf.getAttribute('data-del-confirm')});confirmDeleteId=null;save();render();toast('Record deleted')}});
+$('records').addEventListener('click',function(e){var edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]'),conf=e.target.closest('[data-del-confirm]'),cancel=e.target.closest('[data-del-cancel]');if(edit){var r=state.records.filter(function(x){return x.id===edit.getAttribute('data-edit')})[0];if(!r)return;editingId=r.id;confirmDeleteId=null;$('date').value=r.date;$('amount').value=r.amount;$('giver').value=r.giver||'';$('type').value=r.type;$('payment').value=r.payment;$('notes').value=r.notes||'';setDateOpen(r.date!==todayISO());setNotesOpen(!!r.notes);paintChips();paintDateLabel();hideSuggestions();renderGiverChips();$('form-title').textContent='Edit offering';$('save-btn').textContent='Save changes';$('cancel-edit').hidden=false;try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}else if(del){confirmDeleteId=del.getAttribute('data-del');renderRecords()}else if(cancel){confirmDeleteId=null;renderRecords()}else if(conf){state.records=state.records.filter(function(x){return x.id!==conf.getAttribute('data-del-confirm')});confirmDeleteId=null;save();render();toast('Record deleted')}});
 ['search','filter-month','filter-type'].forEach(function(id){$(id).addEventListener('input',function(){renderSummary();renderGiverSummary();renderReport();renderRecords()});$(id).addEventListener('change',function(){renderSummary();renderGiverSummary();renderReport();renderRecords()})});
 $('clear-filter').addEventListener('click',function(){$('search').value='';$('filter-month').value='';$('filter-type').value='';renderSummary();renderGiverSummary();renderReport();renderRecords()});
 $('giver-chips').addEventListener('click',function(e){var pick=e.target.closest('[data-giver-pick]'),rem=e.target.closest('[data-giver-remove]'),conf=e.target.closest('[data-giver-remove-confirm]'),cancel=e.target.closest('[data-giver-remove-cancel]');if(conf){var name=conf.getAttribute('data-giver-remove-confirm');state.givers=state.givers.filter(function(n){return n!==name});if($('giver').value.trim()===name)$('giver').value='';confirmRemoveName=null;save();renderGiverChips();toast('Name removed: '+name)}else if(cancel){confirmRemoveName=null;hideSuggestions();renderGiverChips()}else if(rem){confirmRemoveName=rem.getAttribute('data-giver-remove');renderGiverChips()}else if(pick){var n=pick.getAttribute('data-giver-pick');$('giver').value=($('giver').value.trim().toLowerCase()===n.toLowerCase())?'':n;renderGiverChips()}});
@@ -361,7 +418,7 @@ $('giver-summary-toggle').addEventListener('click',function(){var wrap=$('giver-
 $('giver-summary-body').addEventListener('click',function(e){var b=e.target.closest('[data-giver-search]');if(!b)return;$('search').value=b.getAttribute('data-giver-search');renderSummary();renderGiverSummary();renderRecords();toast(b.getAttribute('data-giver-search')+': '+$('filter-count').textContent);var rec=document.querySelector('[aria-label="Records"]');if(rec&&rec.scrollIntoView)rec.scrollIntoView({behavior:'smooth'})});
 $('report-toggle').addEventListener('click',function(){var wrap=$('report-wrap');var open=wrap.hidden;wrap.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Hide report':'Show report';if(open)renderReport()});
 $('currency').value=state.currency;
-$('currency').addEventListener('change',function(){state.currency=$('currency').value;save();render();toast('Currency saved: '+state.currency.trim())});
+$('currency').addEventListener('change',function(){state.currency=$('currency').value;save();paintCurrency();render();toast('Currency saved: '+state.currency.trim())});
 function csvText(){function cell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}var rows=[['Date','Giver','Type','Payment','Amount','Notes']];sorted().slice().reverse().forEach(function(r){rows.push([r.date,r.giver||'Anonymous',r.type,r.payment,r.amount,r.notes||''])});return rows.map(function(r){return r.map(cell).join(',')}).join('\r\n')}
 function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);return 'download'}
 var pendingSave=null;
@@ -414,6 +471,13 @@ function cancelRestore(){pendingRestore=null;$('restore-confirm').hidden=true;$(
 $('restore-confirm-no').addEventListener('click',function(){cancelRestore();toast('Restore cancelled — your records are unchanged')});
 $('restore-confirm-yes').addEventListener('click',function(){if(!pendingRestore)return;var data=pendingRestore;cancelRestore();applyRestore(data);toast('Backup restored ✓ '+state.records.length+' records, '+state.givers.length+' giver names')});
 $('restore-file').addEventListener('change',function(){var f=$('restore-file').files[0];if(!f)return;$('restore-file-name').textContent='Selected file: '+f.name;var reader=new FileReader();reader.onload=function(){try{pendingRestore=parseBackup(String(reader.result));$('restore-confirm-text').textContent='Restore "'+f.name+'"? It has '+pendingRestore.records.length+' records and '+pendingRestore.givers.length+' giver names. This will replace your current '+state.records.length+' records and '+state.givers.length+' giver names on this device.';$('restore-confirm').hidden=false}catch(e){pendingRestore=null;$('restore-confirm').hidden=true;toast('Restore failed: not a Rephidim backup file')}$('restore-file').value=''};reader.readAsText(f)});
+
+Array.prototype.forEach.call(document.querySelectorAll('[data-type-chip]'),function(b){b.addEventListener('click',function(){$('type').value=b.getAttribute('data-type-chip');paintChips()})});
+Array.prototype.forEach.call(document.querySelectorAll('[data-payment-chip]'),function(b){b.addEventListener('click',function(){$('payment').value=b.getAttribute('data-payment-chip');paintChips()})});
+Array.prototype.forEach.call(document.querySelectorAll('[data-quick-amount]'),function(b){b.addEventListener('click',function(){$('amount').value=b.getAttribute('data-quick-amount');try{$('amount').focus()}catch(e){}})});
+$('date-toggle').addEventListener('click',function(){setDateOpen($('date-wrap').hidden);if(!$('date-wrap').hidden)try{$('date').focus()}catch(e){}});
+$('date').addEventListener('change',paintDateLabel);
+$('notes-toggle').addEventListener('click',function(){setNotesOpen($('notes-wrap').hidden);if(!$('notes-wrap').hidden)try{$('notes').focus()}catch(e){}});
 resetForm();render();
 window.__offerings={getState:function(){return state},csvText:csvText,backupText:backupText,restoreText:restoreText,parseBackup:parseBackup,saveTextFile:saveTextFile,fmt:fmt,filtered:filtered,render:render,addGiverName:addGiverName,giverTotals:giverTotals,suggestionsFor:suggestionsFor,renderReport:renderReport};
 })();
