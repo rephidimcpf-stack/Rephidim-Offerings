@@ -20,9 +20,9 @@
   --radius:5px; --shadow:0 1px 0 rgba(16,42,67,.10);
 }
 @media(prefers-color-scheme:dark){
-  :root{--bg:#0f1822;--surface:#19242f;--surface2:#141e28;--text:#e9eff6;--dim:#a9bccd;
-  --border:#3a4a5c;--border2:#2a3948;--accent:#7fb2e5;--accent-d:#0e2a44;--gold:#e0b34a;
-  --goldsoft:#3a2f12;--green:#4cc27f;--red:#ff9c94}
+  :root{--bg:#22303f;--surface:#2d3e50;--surface2:#273747;--text:#f3f8fc;--dim:#c0d1e0;
+  --border:#5b7085;--border2:#3f5266;--accent:#93c5f2;--accent-d:#0e2a44;--gold:#e9c15e;
+  --goldsoft:#4a3a14;--green:#62d492;--red:#ffaaa1}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -50,8 +50,9 @@ input,select,textarea{width:100%;min-height:44px;border:1px solid var(--border);
 @media(prefers-color-scheme:dark){input,select,textarea{background:var(--surface2)}}
 textarea{min-height:60px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 2px rgba(20,80,140,.18)}
+input::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
 button{min-height:44px;cursor:pointer;font:inherit;font-weight:700;border-radius:3px;padding:9px 14px;-webkit-tap-highlight-color:transparent;border:1px solid var(--border);background:linear-gradient(180deg,#f7f9fb,#e2e8ee);color:var(--text)}
-@media(prefers-color-scheme:dark){button{background:linear-gradient(180deg,#22303d,#1a2530)}}
+@media(prefers-color-scheme:dark){button{background:linear-gradient(180deg,#3a4e63,#2e4053)}}
 button:active{transform:translateY(1px)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 button[disabled]{opacity:.5;cursor:not-allowed}
@@ -315,13 +316,18 @@ main{max-width:none;padding:0}
 .field-row{display:block}
 .kbd-tip{display:none!important}
 }
+@media(prefers-color-scheme:dark){
+ .report-head .rname,.report h3,.lock-box h2,#more-toggle{color:var(--accent)}
+ .ghost{background:linear-gradient(180deg,#3a4e63,#2e4053);color:var(--text)}
+ .giver-remove.confirm{color:#1a0d0d}
+}
 </style>
 </head>
 <body>
 <main>
   <div class="head">
     <h1>⛪ RCPF Offerings</h1>
-    <p>Offerings &amp; expenses · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2027-01-02-tally</p>
+    <p>Offerings &amp; expenses · saved on this device only</p><p style="color:#fff;font-size:13px;font-weight:700">Build 2027-01-02-tally3</p>
   </div>
   <div class="jump-row no-print">
     <label for="jump-select">Go to</label>
@@ -556,7 +562,7 @@ main{max-width:none;padding:0}
   </section>
   <section class="card" id="records-section" aria-label="Records amounts list"><button type="button" class="fold-head fold-head-card" id="records-toggle" data-fold="records-wrap" aria-expanded="true" aria-controls="records-wrap"><span class="fold-title">Offerings</span><span class="fold-sum" id="records-sum"></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="records-wrap"><div class="row no-print" style="margin:0 0 8px;justify-content:flex-end"><label for="sort-select" style="margin:0;font-size:12px">Sort</label><select id="sort-select" style="width:auto;min-width:150px"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest amount</option></select></div><div class="ledger-head no-print"><span>Particulars</span><span>Amount</span></div><div id="records"></div></div></section>
   <section class="card" id="expenses-section" aria-label="Expenses list"><button type="button" class="fold-head fold-head-card" id="expenses-toggle" data-fold="expenses-wrap" aria-expanded="true" aria-controls="expenses-wrap"><span class="fold-title">Expenses</span><span class="fold-sum" id="expenses-sum"></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="expenses-wrap"><div id="expenses"></div></div></section>
-<p class="dim" style="text-align:center;font-weight:700">RCPF Offerings · Build 2027-01-02-tally</p>
+<p class="dim" style="text-align:center;font-weight:700">RCPF Offerings · Build 2027-01-02-tally3</p>
 </main>
 <div class="lock-screen" id="lock-screen" hidden>
   <div class="lock-box">
